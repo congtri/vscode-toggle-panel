@@ -5,7 +5,6 @@ node_modules/
 dist/
 out/
 build/
-*.vsix
 
 # VS Code extension test artifacts
 .vscode-test/
