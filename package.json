@@ -1,0 +1,60 @@
+{
+  "name": "toggle-panel",
+  "displayName": "Toggle Panel",
+  "description": "Adds a Status Bar button that toggles the VS Code Panel.",
+  "version": "0.1.0",
+  "publisher": "tritruong",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "panel",
+    "status bar",
+    "toggle"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Toggle Panel",
+      "properties": {
+        "togglePanel.show": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Toggle Panel button in the Status Bar."
+        },
+        "togglePanel.priority": {
+          "type": "number",
+          "default": 100,
+          "minimum": 0,
+          "maximum": 1000,
+          "description": "Priority of the Toggle Panel button. Higher values move it further left, away from the right edge."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "install:vsix": "./build.sh --install"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.2"
+  }
+}
